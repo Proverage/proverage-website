@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proverage — Cloud Infrastructure Management for Canadian SMBs</title>
+  <meta name="description" content="Senior-only cloud infrastructure management. AWS & GCP. Transparent unit pricing. 30-day clean exit. No helpdesk, no junior staff." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=IBM+Plex+Mono:wght@300;400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" />
+  <style>
+    /* ─── Reset & Tokens ─────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:          #09090F;
+      --bg-surface:  #0F0F18;
+      --bg-elevated: #15151F;
+      --border:      rgba(232, 162, 60, 0.12);
+      --border-mid:  rgba(232, 162, 60, 0.22);
+      --amber:       #E8A23C;
+      --amber-dim:   #B07828;
+      --amber-glow:  rgba(232, 162, 60, 0.08);
+      --text:        #E8E6DF;
+      --text-mid:    #A8A49B;
+      --text-dim:    #6B6762;
+      --mono:        "IBM Plex Mono", monospace;
+      --serif:       "Cormorant Garamond", Georgia, serif;
+      --sans:        "DM Sans", system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ─── Grid Background ────────────────────────────────────────────────── */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(232,162,60,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(232,162,60,0.03) 1px, transparent 1px);
+      background-size: 64px 64px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── Nav ────────────────────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 48px;
+      border-bottom: 1px solid transparent;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    nav.scrolled {
+      background: rgba(9, 9, 15, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom-color: var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--amber);
+      text-decoration: none;
+    }
+    .nav-logo span {
+      color: var(--text);
+      font-weight: 300;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-mid);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--amber); }
+
+    .nav-cta {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--amber);
+      border: 1px solid var(--amber);
+      padding: 9px 20px;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-cta:hover {
+      background: var(--amber);
+      color: var(--bg);
+    }
+
+    /* ─── Hero ───────────────────────────────────────────────────────────── */
+    #hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 120px 48px 80px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .hero-eyebrow::before {
+      content: "";
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--amber);
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(52px, 7vw, 88px);
+      font-weight: 300;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      max-width: 820px;
+      margin-bottom: 36px;
+    }
+    h1 em {
+      font-style: italic;
+      color: var(--amber);
+    }
+
+    .hero-sub {
+      font-size: 17px;
+      font-weight: 300;
+      color: var(--text-mid);
+      max-width: 520px;
+      line-height: 1.72;
+      margin-bottom: 52px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: var(--amber);
+      color: var(--bg);
+      padding: 15px 32px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: background 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover {
+      background: #f0b550;
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-mid);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: color 0.2s;
+    }
+    .btn-ghost:hover { color: var(--text); }
+    .btn-ghost::after {
+      content: "→";
+      font-style: normal;
+    }
+
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero-scroll-hint span {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--border-mid), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+
+    /* ─── Trust Bar ──────────────────────────────────────────────────────── */
+    #trust {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-surface);
+      padding: 28px 48px;
+    }
+    .trust-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      gap: 48px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .trust-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .trust-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+    .trust-value {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--text);
+      letter-spacing: 0.01em;
+    }
+    .trust-value .accent { color: var(--amber); }
+
+    /* ─── Section Scaffolding ────────────────────────────────────────────── */
+    section {
+      position: relative;
+      z-index: 1;
+    }
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 100px 48px;
+    }
+    .section-eyebrow {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 20px;
+    }
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(36px, 4.5vw, 56px);
+      font-weight: 300;
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      margin-bottom: 20px;
+    }
+    .section-lead {
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--text-mid);
+      max-width: 560px;
+      line-height: 1.72;
+      margin-bottom: 64px;
+    }
+
+    /* ─── Services ───────────────────────────────────────────────────────── */
+    #services { background: var(--bg-surface); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1px;
+      border: 1px solid var(--border);
+    }
+    .service-card {
+      padding: 44px 40px;
+      background: var(--bg-elevated);
+      transition: background 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--amber);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s ease;
+    }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-card:hover { background: rgba(21, 21, 31, 0.9); }
+
+    .service-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: var(--amber);
+      margin-bottom: 24px;
+    }
+    .service-card h3 {
+      font-family: var(--serif);
+      font-size: 26px;
+      font-weight: 400;
+      margin-bottom: 16px;
+      color: var(--text);
+      line-height: 1.2;
+    }
+    .service-card p {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--text-mid);
+      line-height: 1.72;
+      margin-bottom: 28px;
+    }
+    .service-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--amber-dim);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      background: var(--amber-glow);
+    }
+
+    /* ─── Pricing ────────────────────────────────────────────────────────── */
+    #pricing .section-inner { padding-bottom: 60px; }
+
+    .pricing-note {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text-dim);
+      border-left: 2px solid var(--amber);
+      padding-left: 16px;
+      margin-bottom: 56px;
+      line-height: 1.6;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 48px;
+    }
+    @media (max-width: 768px) {
+      .pricing-grid { grid-template-columns: 1fr; }
+    }
+
+    .pricing-block {
+      border: 1px solid var(--border);
+      padding: 36px;
+      background: var(--bg-surface);
+    }
+    .pricing-block-title {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 24px;
+    }
+    .pricing-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .pricing-row:last-child { border-bottom: none; }
+    .pricing-row-label {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--text-mid);
+    }
+    .pricing-row-value {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--text);
+      white-space: nowrap;
+      margin-left: 16px;
+    }
+
+    .pricing-example {
+      border: 1px solid var(--border-mid);
+      padding: 32px 36px;
+      background: var(--amber-glow);
+      margin-bottom: 32px;
+    }
+    .pricing-example-title {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 16px;
+    }
+    .pricing-example-math {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--text-mid);
+      line-height: 1.8;
+    }
+    .pricing-example-math .total {
+      color: var(--amber);
+      font-size: 16px;
+      font-weight: 500;
+      display: block;
+      margin-top: 10px;
+    }
+
+    .cspm-block {
+      border: 1px solid var(--border);
+      padding: 36px;
+      background: var(--bg-surface);
+      margin-top: 32px;
+    }
+    .cspm-title {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 8px;
+    }
+    .cspm-subtitle {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--text-mid);
+      margin-bottom: 24px;
+    }
+    .cspm-tiers {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      border: 1px solid var(--border);
+    }
+    @media (max-width: 600px) {
+      .cspm-tiers { grid-template-columns: 1fr; }
+    }
+    .cspm-tier {
+      padding: 24px;
+      background: var(--bg-elevated);
+      text-align: center;
+    }
+    .cspm-tier-name {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 10px;
+    }
+    .cspm-tier-price {
+      font-family: var(--serif);
+      font-size: 32px;
+      font-weight: 500;
+      color: var(--amber);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .cspm-tier-unit {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--text-dim);
+      margin-bottom: 14px;
+    }
+    .cspm-tier-desc {
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--text-mid);
+      line-height: 1.5;
+    }
+
+    /* ─── Why Proverage ──────────────────────────────────────────────────── */
+    #why { background: var(--bg-surface); }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    @media (max-width: 768px) {
+      .why-grid { grid-template-columns: 1fr; }
+    }
+
+    .why-left h2 { max-width: 420px; margin-bottom: 24px; }
+
+    .differentiator-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border: 1px solid var(--border);
+    }
+    .differentiator-item {
+      padding: 28px 32px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      transition: background 0.2s;
+    }
+    .differentiator-item:last-child { border-bottom: none; }
+    .differentiator-item:hover { background: var(--amber-glow); }
+    .diff-marker {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--amber);
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+    .diff-content h4 {
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 400;
+      margin-bottom: 6px;
+    }
+    .diff-content p {
+      font-size: 13.5px;
+      font-weight: 300;
+      color: var(--text-mid);
+      line-height: 1.65;
+    }
+
+    .why-bio {
+      border: 1px solid var(--border);
+      padding: 44px;
+      background: var(--bg-elevated);
+      position: relative;
+    }
+    .why-bio::before {
+      content: """;
+      font-family: var(--serif);
+      font-size: 120px;
+      color: var(--border-mid);
+      position: absolute;
+      top: 10px;
+      left: 28px;
+      line-height: 1;
+    }
+    .bio-text {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.65;
+      color: var(--text);
+      margin-bottom: 36px;
+      position: relative;
+    }
+    .bio-attribution {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .bio-name {
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .bio-title {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+    .bio-cert {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    /* ─── How it Works ───────────────────────────────────────────────────── */
+    #how .section-inner { padding-top: 100px; }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      border: 1px solid var(--border);
+      margin-bottom: 64px;
+    }
+    @media (max-width: 900px) {
+      .steps { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 500px) {
+      .steps { grid-template-columns: 1fr; }
+    }
+    .step {
+      padding: 36px 32px;
+      background: var(--bg-surface);
+      position: relative;
+    }
+    .step-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: var(--amber);
+      margin-bottom: 20px;
+    }
+    .step h4 {
+      font-family: var(--serif);
+      font-size: 21px;
+      font-weight: 400;
+      margin-bottom: 10px;
+    }
+    .step p {
+      font-size: 13.5px;
+      font-weight: 300;
+      color: var(--text-mid);
+      line-height: 1.65;
+    }
+
+    .inclusions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+    @media (max-width: 768px) {
+      .inclusions { grid-template-columns: 1fr; }
+    }
+    .inclusion-block {
+      border: 1px solid var(--border);
+      padding: 32px;
+      background: var(--bg-surface);
+    }
+    .inclusion-title {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .inclusion-title.in { color: var(--amber); }
+    .inclusion-title.out { color: var(--text-dim); }
+    .inclusion-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .inclusion-list li {
+      font-size: 13.5px;
+      font-weight: 300;
+      color: var(--text-mid);
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .inclusion-list li::before {
+      font-family: var(--mono);
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+    .inclusion-list.in li::before {
+      content: "✓";
+      color: var(--amber);
+    }
+    .inclusion-list.out li::before {
+      content: "×";
+      color: var(--text-dim);
+    }
+
+    /* ─── CTA ────────────────────────────────────────────────────────────── */
+    #cta {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+    }
+    #cta .section-inner {
+      padding: 100px 48px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 48px;
+      align-items: center;
+    }
+    @media (max-width: 768px) {
+      #cta .section-inner { grid-template-columns: 1fr; }
+    }
+    .cta-left h2 { margin-bottom: 16px; }
+    .cta-left p {
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--text-mid);
+      max-width: 520px;
+      line-height: 1.72;
+    }
+    .cta-right {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: flex-end;
+      flex-shrink: 0;
+    }
+    @media (max-width: 768px) {
+      .cta-right { align-items: flex-start; }
+    }
+    .cta-email {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+    }
+
+    /* ─── Footer ─────────────────────────────────────────────────────────── */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 36px 48px;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .footer-left {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+    }
+    .footer-left strong {
+      font-family: var(--serif);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--amber);
+      letter-spacing: 0.06em;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .footer-right {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+      display: flex;
+      gap: 32px;
+    }
+    .footer-right a {
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-right a:hover { color: var(--amber); }
+
+    /* ─── Fade-in Animation ──────────────────────────────────────────────── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── Mobile Nav Adjustments ─────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      nav { padding: 18px 24px; }
+      .nav-links { display: none; }
+      #hero { padding: 100px 24px 80px; }
+      .trust-inner { gap: 28px; }
+      #trust { padding: 28px 24px; }
+      .section-inner { padding: 72px 24px; }
+      footer { padding: 32px 24px; }
+      .service-card { padding: 32px 28px; }
+      .pricing-block { padding: 28px; }
+      .why-bio { padding: 36px 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── Nav ─────────────────────────────────────────────────────────────── -->
+  <nav id="main-nav">
+    <a href="#hero" class="nav-logo">PROV<span>ERAGE</span></a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#why">About</a></li>
+      <li><a href="#how">How It Works</a></li>
+    </ul>
+    <a href="mailto:amr@proverage.com" class="nav-cta">Book a Call</a>
+  </nav>
+
+  <!-- ─── Hero ─────────────────────────────────────────────────────────────── -->
+  <section id="hero">
+    <div class="hero-eyebrow">Cloud Infrastructure Management · Toronto, Canada</div>
+    <h1>
+      Senior cloud expertise,<br />
+      <em>without the agency overhead.</em>
+    </h1>
+    <p class="hero-sub">
+      Proverage manages your AWS and GCP infrastructure at a flat monthly rate.
+      Transparent unit pricing. No lock-in. 30-day clean exit, always.
+    </p>
+    <div class="hero-actions">
+      <a href="mailto:amr@proverage.com?subject=Discovery Call Request" class="btn-primary">Book a Discovery Call</a>
+      <a href="#pricing" class="btn-ghost">See pricing</a>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ─── Trust Bar ─────────────────────────────────────────────────────────── -->
+  <div id="trust">
+    <div class="trust-inner">
+      <div class="trust-item">
+        <span class="trust-label">Experience</span>
+        <span class="trust-value"><span class="accent">25+</span> Years Infra</span>
+      </div>
+      <div class="trust-item">
+        <span class="trust-label">Certification</span>
+        <span class="trust-value">AWS Pro Architect</span>
+      </div>
+      <div class="trust-item">
+        <span class="trust-label">Minimum Commitment</span>
+        <span class="trust-value">Month-to-<span class="accent">Month</span></span>
+      </div>
+      <div class="trust-item">
+        <span class="trust-label">Staff Model</span>
+        <span class="trust-value">Senior Only</span>
+      </div>
+      <div class="trust-item">
+        <span class="trust-label">Onboarding</span>
+        <span class="trust-value"><span class="accent">Free</span> + Automated</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── Services ─────────────────────────────────────────────────────────── -->
+  <section id="services">
+    <div class="section-inner">
+      <div class="section-eyebrow fade-up">What We Manage</div>
+      <h2 class="fade-up">Infrastructure ownership,<br />not tickets.</h2>
+      <p class="section-lead fade-up">
+        We take full operational responsibility for your cloud environment — monitoring, patching, cost optimization, and incident response — so your team can focus on shipping product.
+      </p>
+      <div class="services-grid fade-up">
+        <div class="service-card">
+          <div class="service-num">01 ——</div>
+          <h3>Cloud Infrastructure Management</h3>
+          <p>
+            End-to-end management of your AWS or GCP environment. Infrastructure-as-code first.
+            Baseline governance, billing alerts, cost optimization, change management, and
+            incident response during business hours.
+          </p>
+          <div class="service-tags">
+            <span class="tag">AWS</span>
+            <span class="tag">GCP</span>
+            <span class="tag">Terraform</span>
+            <span class="tag">Cost Optimization</span>
+            <span class="tag">FinOps</span>
+          </div>
+        </div>
+        <div class="service-card">
+          <div class="service-num">02 ——</div>
+          <h3>Kubernetes &amp; Container Ops</h3>
+          <p>
+            Full EKS and GKE cluster management: health monitoring, node patching, autoscaling,
+            and hybrid CI/CD instrumentation — security and compliance layers integrated into your
+            existing pipeline without forcing a migration.
+          </p>
+          <div class="service-tags">
+            <span class="tag">EKS / GKE</span>
+            <span class="tag">Kyverno</span>
+            <span class="tag">Trivy</span>
+            <span class="tag">Falco</span>
+            <span class="tag">GitOps</span>
+          </div>
+        </div>
+        <div class="service-card">
+          <div class="service-num">03 ——</div>
+          <h3>Cloud Security Posture</h3>
+          <p>
+            Optional CSPM add-on with monthly compliance scans against CIS and NIST benchmarks.
+            Findings, remediation guidance, and direct fix implementation available depending
+            on tier selected.
+          </p>
+          <div class="service-tags">
+            <span class="tag">Prowler</span>
+            <span class="tag">CIS Benchmarks</span>
+            <span class="tag">AWS Security Hub</span>
+            <span class="tag">GCP SCC</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Pricing ───────────────────────────────────────────────────────────── -->
+  <section id="pricing">
+    <div class="section-inner">
+      <div class="section-eyebrow fade-up">Pricing</div>
+      <h2 class="fade-up">Unit-based. Transparent.<br />No surprises.</h2>
+      <p class="section-lead fade-up">
+        Your monthly fee is calculated from what you actually run — no vague packages,
+        no seat licensing. Discovery call takes 30 minutes and produces a fixed quote.
+      </p>
+
+      <div class="pricing-note fade-up">
+        Pricing shown is in CAD per month. Full calculation is provided after a free 30-minute discovery call.
+        Onboarding is always free.
+      </div>
+
+      <div class="pricing-grid fade-up">
+        <div class="pricing-block">
+          <div class="pricing-block-title">Base Components</div>
+          <div class="pricing-row">
+            <span class="pricing-row-label">Per cloud account / GCP project</span>
+            <span class="pricing-row-value">from $350 / mo</span>
+          </div>
+          <div class="pricing-row">
+            <span class="pricing-row-label">Per production n-tier workload</span>
+            <span class="pricing-row-value">$900 / mo</span>
+          </div>
+          <div class="pricing-row">
+            <span class="pricing-row-label">Per EKS or GKE production cluster</span>
+            <span class="pricing-row-value">$1,200 / mo</span>
+          </div>
+          <div class="pricing-row">
+            <span class="pricing-row-label">Per non-production environment</span>
+            <span class="pricing-row-value">$300 / mo</span>
+          </div>
+          <div class="pricing-row">
+            <span class="pricing-row-label">Per non-production Kubernetes cluster</span>
+            <span class="pricing-row-value">$450 / mo</span>
+          </div>
+        </div>
+        <div class="pricing-block">
+          <div class="pricing-block-title">Example Monthly Totals</div>
+          <div class="pricing-example">
+            <div class="pricing-example-title">Minimal client — single account, one app</div>
+            <div class="pricing-example-math">
+              1 account ($400) + 1 prod workload ($900) + 1 dev env ($300)
+              <span class="total">= $1,600 / month</span>
+            </div>
+          </div>
+          <div class="pricing-example">
+            <div class="pricing-example-title">K8s-heavy — single account, two clusters</div>
+            <div class="pricing-example-math">
+              1 account ($400) + 2 EKS clusters ($2,400) + 1 dev cluster ($450)
+              <span class="total">= $3,250 / month</span>
+            </div>
+          </div>
+          <div class="pricing-example">
+            <div class="pricing-example-title">Mixed — two accounts, app + K8s</div>
+            <div class="pricing-example-math">
+              2 accounts ($800) + 1 workload ($900) + 1 EKS ($1,200) + 2 dev envs ($600)
+              <span class="total">= $3,500 / month</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cspm-block fade-up">
+        <div class="cspm-title">Optional Add-on — Cloud Security Posture Management</div>
+        <div class="cspm-subtitle">Monthly compliance scans, findings reports, and remediation. Choose your level of involvement.</div>
+        <div class="cspm-tiers">
+          <div class="cspm-tier">
+            <div class="cspm-tier-name">Report Only</div>
+            <div class="cspm-tier-price">$400</div>
+            <div class="cspm-tier-unit">/ month</div>
+            <div class="cspm-tier-desc">Monthly scan PDF: findings, severity ratings, CIS &amp; NIST compliance mapping</div>
+          </div>
+          <div class="cspm-tier">
+            <div class="cspm-tier-name">Report + Guidance</div>
+            <div class="cspm-tier-price">$700</div>
+            <div class="cspm-tier-unit">/ month</div>
+            <div class="cspm-tier-desc">Above + prioritized remediation list, fix guidance, executive risk narrative</div>
+          </div>
+          <div class="cspm-tier">
+            <div class="cspm-tier-name">Report + Fix It</div>
+            <div class="cspm-tier-price">$1,200</div>
+            <div class="cspm-tier-unit">/ month</div>
+            <div class="cspm-tier-desc">Above + Proverage implements approved fixes, IaC-first, monthly re-scan to verify</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Why Proverage ─────────────────────────────────────────────────────── -->
+  <section id="why">
+    <div class="section-inner">
+      <div class="why-grid">
+        <div class="why-left">
+          <div class="section-eyebrow fade-up">Why Proverage</div>
+          <h2 class="fade-up">The difference is<br /><em>accountability.</em></h2>
+          <p class="section-lead fade-up" style="margin-bottom: 36px;">
+            Most managed service providers sell access. We sell outcomes — documented,
+            priced per unit, with the ability to cancel any month.
+          </p>
+          <ul class="differentiator-list fade-up">
+            <li class="differentiator-item">
+              <span class="diff-marker">01</span>
+              <div class="diff-content">
+                <h4>Senior-only delivery</h4>
+                <p>No helpdesk. No L1 hand-offs. Every engagement is handled by an engineer with 25+ years of infrastructure experience.</p>
+              </div>
+            </li>
+            <li class="differentiator-item">
+              <span class="diff-marker">02</span>
+              <div class="diff-content">
+                <h4>30-day clean exit, always</h4>
+                <p>All work is documented in IaC and runbooks you own. Cancel with 30 days notice — no data hostage, no exit fees.</p>
+              </div>
+            </li>
+            <li class="differentiator-item">
+              <span class="diff-marker">03</span>
+              <div class="diff-content">
+                <h4>Transparent unit pricing</h4>
+                <p>Your bill is a formula, not a black box. You know exactly what you're paying for and why it changes month to month.</p>
+              </div>
+            </li>
+            <li class="differentiator-item">
+              <span class="diff-marker">04</span>
+              <div class="diff-content">
+                <h4>Savings share model</h4>
+                <p>When we reduce your cloud spend, we share 20% of verified savings for 6 months. We're incentivized to save you money.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="why-bio fade-up">
+          <p class="bio-text">
+            I built and ran cloud infrastructure for high-growth companies for over 25 years.
+            Proverage is the firm I always wished existed when I was on the other side —
+            senior expertise, honest pricing, and no hidden exit costs.
+          </p>
+          <div class="bio-attribution">
+            <span class="bio-name">Amr Rabee</span>
+            <span class="bio-title">Founder — Proverage Inc.</span>
+            <span class="bio-cert">AWS Certified Solutions Architect — Professional</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── How It Works ──────────────────────────────────────────────────────── -->
+  <section id="how">
+    <div class="section-inner">
+      <div class="section-eyebrow fade-up">How It Works</div>
+      <h2 class="fade-up">From discovery call<br />to running in days.</h2>
+      <p class="section-lead fade-up">
+        Automated onboarding keeps manual effort under 4 hours per account.
+        Month one is effectively your trial — no separate trial period needed.
+      </p>
+      <div class="steps fade-up">
+        <div class="step">
+          <div class="step-num">Step 01</div>
+          <h4>Discovery Call</h4>
+          <p>30-minute call. We map your accounts, workloads, and goals. You receive a fixed monthly quote with the exact formula.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">Step 02</div>
+          <h4>Contract & Onboarding</h4>
+          <p>MSA + SOW signed. Automated Terraform modules provision baseline access, monitoring, billing alerts, and governance. Free, always.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">Step 03</div>
+          <h4>Ongoing Management</h4>
+          <p>Monthly health reports, change log, cost dashboard. Incident response during business hours. Any changes via IaC, documented in your repo.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">Step 04</div>
+          <h4>Month 3 Milestone</h4>
+          <p>Free Cloud Health Report delivered (normally $1,500–$2,500). Full environment audit, cost savings roadmap, security findings.</p>
+        </div>
+      </div>
+
+      <div class="inclusions fade-up">
+        <div class="inclusion-block">
+          <div class="inclusion-title in">Covered by Monthly Fee</div>
+          <ul class="inclusion-list in">
+            <li>AWS and GCP multi-account governance</li>
+            <li>Infrastructure-as-code (Terraform) for all changes</li>
+            <li>Cost optimization and billing alerts</li>
+            <li>Security group and VPC changes (ongoing)</li>
+            <li>EKS / GKE cluster health, patching, autoscaling</li>
+            <li>CI/CD pipeline instrumentation (hybrid model)</li>
+            <li>Business-hours incident response</li>
+            <li>Monthly environment health report</li>
+          </ul>
+        </div>
+        <div class="inclusion-block">
+          <div class="inclusion-title out">Not Included (Separate Quote)</div>
+          <ul class="inclusion-list out">
+            <li>End-user compute, laptops, VPN management</li>
+            <li>Application code or software development</li>
+            <li>24/7 on-call coverage (Year 2 roadmap)</li>
+            <li>Compliance certifications (SOC2, HIPAA, ISO 27001)</li>
+            <li>Cloud billing resale (you pay your accounts directly)</li>
+            <li>Major migrations or new cluster builds (flat-fee project)</li>
+            <li>DNS, email hosting, domain management</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CTA ───────────────────────────────────────────────────────────────── -->
+  <section id="cta">
+    <div class="section-inner">
+      <div class="cta-left fade-up">
+        <h2>Ready to stop worrying<br />about your cloud?</h2>
+        <p>
+          Book a free 30-minute discovery call. No commitment, no sales pitch —
+          just an honest look at your environment and a fixed quote if it's a fit.
+        </p>
+      </div>
+      <div class="cta-right fade-up">
+        <a href="mailto:amr@proverage.com?subject=Discovery Call Request" class="btn-primary">Book a Discovery Call</a>
+        <span class="cta-email">amr@proverage.com</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Footer ────────────────────────────────────────────────────────────── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-left">
+        <strong>PROVERAGE</strong>
+        © 2026 Proverage Inc. · Toronto, Canada
+      </div>
+      <div class="footer-right">
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#why">About</a>
+        <a href="mailto:amr@proverage.com">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ─── Scripts ───────────────────────────────────────────────────────────── -->
+  <script>
+    // Nav scroll effect
+    const nav = document.getElementById('main-nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    // Scroll-triggered fade-in
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(el => {
+        if (el.isIntersecting) {
+          el.target.classList.add('visible');
+          observer.unobserve(el.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
