@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing — Proverage Cloud Infrastructure Management</title>
+  <meta name="description" content="Unit-based pricing for cloud infrastructure management. Per account, workload, and cluster. No retainers, no long-term contracts." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=IBM+Plex+Mono:wght@300;400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ─── Page layout ───────────────────────────────────────────── */
+    .page-section { padding: 96px 48px; max-width: 1200px; margin: 0 auto; }
+    .page-section + .page-section { border-top: 1px solid var(--border); }
+    .page-section.alt-bg { background: var(--bg-surface); max-width: none; padding-left: 0; padding-right: 0; }
+    .page-section.alt-bg .section-inner { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+
+    /* ─── Pricing hero ──────────────────────────────────────────── */
+    .pricing-hero { padding: clamp(140px, 18vh, 200px) 48px 80px; max-width: 1200px; margin: 0 auto; }
+    .pricing-hero h1 { max-width: 760px; margin-bottom: 24px; }
+    .pricing-hero .hero-lead { font-size: 18px; font-weight: 300; color: var(--text-mid); max-width: 560px; line-height: 1.7; }
+
+    /* ─── Unit definitions ──────────────────────────────────────── */
+    .unit-defs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; border: 1px solid var(--border); margin-top: 48px; }
+    .unit-def { padding: 32px; background: var(--bg-elevated); }
+    .unit-def-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--orange); margin-bottom: 12px; }
+    .unit-def-name { font-family: var(--serif); font-size: 22px; font-weight: 400; color: var(--text); margin-bottom: 10px; }
+    .unit-def-desc { font-size: 13px; font-weight: 300; color: var(--text-mid); line-height: 1.6; }
+
+    /* ─── Component rates ───────────────────────────────────────── */
+    .rates-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; border: 1px solid var(--border); }
+    .rates-group { background: var(--bg-surface); }
+    .rates-group-title { font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-mid); padding: 20px 28px 14px; border-bottom: 1px solid var(--border); }
+    .rate-row { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 28px; border-bottom: 1px solid var(--border); gap: 16px; }
+    .rate-row:last-child { border-bottom: none; }
+    .rate-label { font-size: 14px; font-weight: 300; color: var(--text-mid); line-height: 1.4; }
+    .rate-label small { display: block; font-size: 11px; color: var(--text-dim); margin-top: 2px; }
+    .rate-value { font-family: var(--mono); font-size: 14px; color: var(--text); white-space: nowrap; flex-shrink: 0; }
+    .rate-value.highlight { color: var(--orange); }
+    .rates-footnote { font-family: var(--mono); font-size: 11px; color: var(--text-dim); border-left: 2px solid var(--border-mid); padding-left: 16px; margin-top: 24px; line-height: 1.6; }
+
+    /* ─── No double-billing callout ─────────────────────────────── */
+    .no-double-bill { border: 1px solid rgba(16,185,129,0.25); background: rgba(16,185,129,0.04); padding: 24px 28px; margin-top: 24px; display: flex; gap: 16px; align-items: flex-start; }
+    .no-double-bill-mark { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--green); flex-shrink: 0; margin-top: 2px; }
+    .no-double-bill p { font-size: 14px; font-weight: 300; color: var(--text-mid); line-height: 1.6; }
+
+    /* ─── Configurations ────────────────────────────────────────── */
+    .config-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; border: 1px solid var(--border); }
+    .config-card { background: var(--bg-surface); padding: 36px 32px; }
+    .config-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-mid); margin-bottom: 8px; }
+    .config-name { font-family: var(--serif); font-size: 24px; font-weight: 400; color: var(--text); margin-bottom: 20px; }
+    .config-components { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+    .config-components li { font-family: var(--mono); font-size: 12px; color: var(--text-mid); display: flex; justify-content: space-between; gap: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+    .config-components li:last-child { border-bottom: none; }
+    .config-total { font-family: var(--serif); font-size: 36px; font-weight: 500; color: var(--orange); line-height: 1; }
+    .config-total-unit { font-family: var(--mono); font-size: 11px; color: var(--text-dim); margin-top: 4px; }
+    .configs-note { font-family: var(--mono); font-size: 11px; color: var(--text-dim); border-left: 2px solid var(--border-mid); padding-left: 16px; margin-top: 24px; line-height: 1.6; }
+
+    /* ─── CSPM tiers ────────────────────────────────────────────── */
+    .cspm-tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; border: 1px solid var(--border); margin-top: 48px; }
+    .cspm-tier { background: var(--bg-surface); padding: 36px 32px; }
+    .cspm-tier.featured { background: var(--bg-elevated); }
+    .cspm-tier-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-mid); margin-bottom: 10px; }
+    .cspm-tier-name { font-family: var(--serif); font-size: 26px; font-weight: 400; color: var(--text); margin-bottom: 20px; }
+    .cspm-tier-price { font-family: var(--serif); font-size: 48px; font-weight: 500; color: var(--orange); line-height: 1; }
+    .cspm-tier-unit { font-family: var(--mono); font-size: 11px; color: var(--text-dim); margin-bottom: 24px; margin-top: 4px; }
+    .cspm-features { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .cspm-features li { font-size: 13px; font-weight: 300; color: var(--text-mid); padding-left: 18px; position: relative; line-height: 1.5; }
+    .cspm-features li::before { content: '/'; position: absolute; left: 0; color: var(--orange); font-family: var(--mono); font-size: 11px; }
+    .cspm-fix-note { font-family: var(--mono); font-size: 11px; color: var(--text-dim); border-left: 2px solid var(--orange); padding-left: 14px; margin-top: 20px; line-height: 1.6; }
+
+    /* ─── Monthly minimum ───────────────────────────────────────── */
+    .minimum-wrap { border: 1px solid var(--border-mid); padding: 44px; background: var(--bg-surface); display: flex; gap: 48px; align-items: flex-start; }
+    .minimum-amount { flex-shrink: 0; }
+    .minimum-amount .amount { font-family: var(--serif); font-size: 60px; font-weight: 500; color: var(--orange); line-height: 1; }
+    .minimum-amount .unit { font-family: var(--mono); font-size: 11px; color: var(--text-dim); margin-top: 4px; }
+    .minimum-desc h3 { font-size: 22px; margin-bottom: 12px; }
+    .minimum-desc p { font-size: 14px; font-weight: 300; color: var(--text-mid); line-height: 1.7; }
+
+    /* ─── Scope ─────────────────────────────────────────────────── */
+    .scope-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; border: 1px solid var(--border); }
+    .scope-col { background: var(--bg-surface); padding: 36px 32px; }
+    .scope-col-title { font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 20px; }
+    .scope-col-title.in { color: var(--green); }
+    .scope-col-title.out { color: var(--text-dim); }
+    .scope-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .scope-list li { font-size: 14px; font-weight: 300; color: var(--text-mid); padding-left: 20px; position: relative; line-height: 1.4; }
+    .scope-col.in .scope-list li::before { content: '✓'; position: absolute; left: 0; color: var(--green); font-size: 11px; }
+    .scope-col.out .scope-list li::before { content: '×'; position: absolute; left: 0; color: var(--text-dim); font-size: 14px; line-height: 1.2; }
+
+    /* ─── FAQ ───────────────────────────────────────────────────── */
+    .faq-list { display: flex; flex-direction: column; border: 1px solid var(--border); }
+    .faq-item { border-bottom: 1px solid var(--border); padding: 28px 32px; }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-q { font-family: var(--serif); font-size: 20px; font-weight: 400; color: var(--text); margin-bottom: 12px; }
+    .faq-a { font-size: 14px; font-weight: 300; color: var(--text-mid); line-height: 1.7; max-width: 680px; }
+
+    /* ─── CTA ───────────────────────────────────────────────────── */
+    .cta-wrap { text-align: center; max-width: 600px; margin: 0 auto; }
+    .cta-wrap h2 { margin-bottom: 16px; }
+    .cta-wrap p { font-size: 16px; font-weight: 300; color: var(--text-mid); margin-bottom: 40px; line-height: 1.7; }
+
+    /* ─── Responsive ────────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .pricing-hero   { padding: 100px 24px 48px; }
+      .page-section   { padding: 64px 24px; }
+      .page-section.alt-bg .section-inner { padding: 0 24px; }
+      .unit-defs-grid { grid-template-columns: 1fr; }
+      .rates-grid     { grid-template-columns: 1fr; }
+      .config-grid    { grid-template-columns: 1fr; }
+      .cspm-tiers     { grid-template-columns: 1fr; }
+      .minimum-wrap   { flex-direction: column; gap: 28px; padding: 28px; }
+      .scope-cols     { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- P badge logo (shared symbol) -->
+  <svg style="display:none">
+    <symbol id="p-mark" viewBox="0 0 128 128">
+      <rect width="128" height="128" rx="19" fill="#171614"/>
+      <path fill="#FFFFFF" fill-rule="evenodd" d="M26 20H79C99 20 109 33 109 51S99 82 79 82H45V105H26ZM45 39V63H78C87 63 91 58 91 51S87 39 78 39Z"/>
+      <rect x="27" y="108" width="74" height="11" fill="#10B981"/>
+    </symbol>
+  </svg>
+
+  <nav id="main-nav">
+    <a href="index.html" class="nav-logo">
+      <svg class="nav-logo-mark">
+        <use href="#p-mark"/>
+      </svg>
+      <span class="nav-logo-text">PROVERAGE</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="pricing.html" class="active">Pricing</a></li>
+      <li><a href="index.html#why">About</a></li>
+      <li><a href="index.html#how">How It Works</a></li>
+    </ul>
+    <a href="mailto:amr@proverage.com" class="nav-cta">Book a Call</a>
+    <button class="nav-hamburger" aria-label="Open menu" aria-expanded="false" id="hamburger-btn">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true" role="dialog" aria-label="Navigation menu">
+    <a href="index.html" class="mobile-link">Home</a>
+    <a href="index.html#services" class="mobile-link">Services</a>
+    <a href="pricing.html" class="mobile-link">Pricing</a>
+    <a href="index.html#why" class="mobile-link">About</a>
+    <a href="index.html#how" class="mobile-link">How It Works</a>
+    <a href="mailto:amr@proverage.com" class="mobile-cta">Book a Call</a>
+  </div>
+
+  <!-- Hero -->
+  <div class="pricing-hero">
+    <div class="section-eyebrow">Pricing</div>
+    <h1>Built-in transparency.<br /><em>No retainers. No surprises.</em></h1>
+    <p class="hero-lead">Your monthly invoice reflects exactly what we manage — per account, workload, and cluster. Scope is defined before engagement starts.</p>
+  </div>
+
+  <!-- How pricing works -->
+  <div style="border-top: 1px solid var(--border);">
+  <section class="page-section">
+    <div class="section-eyebrow">How it works</div>
+    <h2>Three unit types. One predictable bill.</h2>
+    <p class="section-lead">Every line item on your invoice maps to a unit we manage. No seat licensing. No percentage-of-spend models. No surprises mid-contract.</p>
+    <div class="unit-defs-grid">
+      <div class="unit-def">
+        <div class="unit-def-label">Unit 01</div>
+        <div class="unit-def-name">Account / Project</div>
+        <p class="unit-def-desc">One AWS account or GCP project under active management — monitoring, IAM, compliance scanning, IaC baseline.</p>
+      </div>
+      <div class="unit-def">
+        <div class="unit-def-label">Unit 02</div>
+        <div class="unit-def-name">Workload</div>
+        <p class="unit-def-desc">A logically isolated production application tier — web, API, data processing — typically spanning 2–10 services. Defined in the scope agreement.</p>
+      </div>
+      <div class="unit-def">
+        <div class="unit-def-label">Unit 03</div>
+        <div class="unit-def-name">Cluster</div>
+        <p class="unit-def-desc">One EKS or GKE production cluster, regardless of node count. Applications running inside a managed cluster are not billed separately as workloads.</p>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <!-- Component rates -->
+  <section class="page-section alt-bg">
+    <div class="section-inner">
+      <div class="section-eyebrow">Component rates</div>
+      <h2>Per-unit pricing</h2>
+      <p class="section-lead">All prices in CAD per month. Your discovery call produces a fixed quote based on the inventory we scope together.</p>
+      <div class="rates-grid">
+        <div class="rates-group">
+          <div class="rates-group-title">Cloud Accounts</div>
+          <div class="rate-row">
+            <div class="rate-label">Primary cloud account / GCP project</div>
+            <span class="rate-value">$400 / mo</span>
+          </div>
+          <div class="rate-row">
+            <div class="rate-label">
+              Additional account / project
+              <small>2nd account onward, same client</small>
+            </div>
+            <span class="rate-value">$200 / mo</span>
+          </div>
+        </div>
+        <div class="rates-group">
+          <div class="rates-group-title">Production Environments</div>
+          <div class="rate-row">
+            <div class="rate-label">Production n-tier workload</div>
+            <span class="rate-value">$900 / mo</span>
+          </div>
+          <div class="rate-row">
+            <div class="rate-label">
+              EKS or GKE production cluster
+              <small>Any node count</small>
+            </div>
+            <span class="rate-value">$1,400 / mo</span>
+          </div>
+        </div>
+        <div class="rates-group">
+          <div class="rates-group-title">Non-Production</div>
+          <div class="rate-row">
+            <div class="rate-label">Non-production environment</div>
+            <span class="rate-value">$300 / mo</span>
+          </div>
+          <div class="rate-row">
+            <div class="rate-label">Non-production Kubernetes cluster</div>
+            <span class="rate-value">$500 / mo</span>
+          </div>
+        </div>
+        <div class="rates-group">
+          <div class="rates-group-title">Included for Every Client</div>
+          <div class="rate-row">
+            <div class="rate-label">Onboarding and IaC baseline setup</div>
+            <span class="rate-value" style="color: var(--green);">Free</span>
+          </div>
+          <div class="rate-row">
+            <div class="rate-label">30-minute discovery call and fixed quote</div>
+            <span class="rate-value" style="color: var(--green);">Free</span>
+          </div>
+        </div>
+      </div>
+      <p class="rates-footnote">Pricing is in CAD. All rates confirmed in the service agreement before work begins. Rates reviewed annually.</p>
+      <div class="no-double-bill">
+        <span class="no-double-bill-mark">Note</span>
+        <p>Applications running inside a managed Kubernetes cluster are not automatically charged as separate production workloads. Scope is defined in the service agreement.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Illustrative configurations -->
+  <section class="page-section">
+    <div class="section-eyebrow">Illustrative configurations</div>
+    <h2>What clients typically pay</h2>
+    <p class="section-lead">These are representative examples. Your actual quote is based on the infrastructure we scope together in the discovery call.</p>
+    <div class="config-grid">
+      <div class="config-card">
+        <div class="config-label">Configuration A</div>
+        <div class="config-name">Minimal</div>
+        <ul class="config-components">
+          <li><span>1 cloud account</span><span>$400</span></li>
+          <li><span>1 production workload</span><span>$900</span></li>
+          <li><span>1 dev environment</span><span>$300</span></li>
+        </ul>
+        <div class="config-total">$1,600</div>
+        <div class="config-total-unit">CAD / month</div>
+      </div>
+      <div class="config-card">
+        <div class="config-label">Configuration B</div>
+        <div class="config-name">Container-first</div>
+        <ul class="config-components">
+          <li><span>1 cloud account</span><span>$400</span></li>
+          <li><span>2 EKS production clusters</span><span>$2,800</span></li>
+          <li><span>1 dev K8s cluster</span><span>$500</span></li>
+        </ul>
+        <div class="config-total">$3,700</div>
+        <div class="config-total-unit">CAD / month</div>
+      </div>
+      <div class="config-card">
+        <div class="config-label">Configuration C</div>
+        <div class="config-name">Mixed</div>
+        <ul class="config-components">
+          <li><span>2 accounts (1 primary + 1 add'l)</span><span>$600</span></li>
+          <li><span>1 production workload</span><span>$900</span></li>
+          <li><span>1 EKS production cluster</span><span>$1,400</span></li>
+          <li><span>2 dev environments</span><span>$600</span></li>
+        </ul>
+        <div class="config-total">$3,500</div>
+        <div class="config-total-unit">CAD / month</div>
+      </div>
+    </div>
+    <p class="configs-note">These are illustrative only. Actual pricing is based on your specific infrastructure inventory and confirmed in writing before engagement starts.</p>
+  </section>
+
+  <!-- CSPM add-on -->
+  <section class="page-section alt-bg">
+    <div class="section-inner">
+      <div class="section-eyebrow">Optional add-on</div>
+      <h2>Cloud Security Posture Management</h2>
+      <p class="section-lead">Monthly compliance scans, findings reports, and remediation. Available as a standalone add-on or alongside any managed infrastructure plan.</p>
+      <div class="cspm-tiers">
+        <div class="cspm-tier">
+          <div class="cspm-tier-label">Tier 01</div>
+          <div class="cspm-tier-name">Report Only</div>
+          <div class="cspm-tier-price">$400</div>
+          <div class="cspm-tier-unit">CAD / month</div>
+          <ul class="cspm-features">
+            <li>Monthly compliance scan</li>
+            <li>Findings PDF with severity ratings</li>
+            <li>CIS and NIST framework mapping</li>
+          </ul>
+        </div>
+        <div class="cspm-tier">
+          <div class="cspm-tier-label">Tier 02</div>
+          <div class="cspm-tier-name">Report + Guidance</div>
+          <div class="cspm-tier-price">$700</div>
+          <div class="cspm-tier-unit">CAD / month</div>
+          <ul class="cspm-features">
+            <li>Everything in Report Only</li>
+            <li>Prioritized remediation checklist</li>
+            <li>Step-by-step fix guidance per finding</li>
+            <li>Executive risk narrative</li>
+          </ul>
+        </div>
+        <div class="cspm-tier featured">
+          <div class="cspm-tier-label">Tier 03</div>
+          <div class="cspm-tier-name">Report + Fix It</div>
+          <div class="cspm-tier-price">$1,200</div>
+          <div class="cspm-tier-unit">CAD / month</div>
+          <ul class="cspm-features">
+            <li>Everything in Report + Guidance</li>
+            <li>Proverage implements pre-approved fixes</li>
+            <li>IaC-first — all changes committed to your repo</li>
+            <li>Non-breaking changes only (IAM, S3, security groups)</li>
+            <li>Monthly re-scan to verify remediation</li>
+          </ul>
+          <div class="cspm-fix-note">Includes up to 4 hours of approved remediation work per month. Unused hours are not carried forward. Scope and excess policy defined in service agreement.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Monthly minimum -->
+  <section class="page-section">
+    <div class="section-eyebrow">Monthly minimum</div>
+    <h2>Floor pricing</h2>
+    <div class="minimum-wrap">
+      <div class="minimum-amount">
+        <div class="amount">$1,500</div>
+        <div class="unit">CAD / month</div>
+      </div>
+      <div class="minimum-desc">
+        <h3>Why a monthly minimum?</h3>
+        <p>Managed infrastructure work has a fixed operational floor — monitoring, alerting, on-call, monthly reporting, and IaC maintenance happen regardless of your infrastructure count. The minimum ensures we can deliver at a standard that makes the engagement worth running. For most clients, their unit total exceeds the floor comfortably.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service scope -->
+  <section class="page-section alt-bg">
+    <div class="section-inner">
+      <div class="section-eyebrow">Service scope</div>
+      <h2>What's included — and what's not</h2>
+      <p class="section-lead">Defined scope protects both sides. Everything below is confirmed in the service agreement before work begins.</p>
+      <div class="scope-cols">
+        <div class="scope-col in">
+          <div class="scope-col-title in">Included</div>
+          <ul class="scope-list">
+            <li>IaC-first approach — all changes in Terraform, committed to your repo</li>
+            <li>Cloud cost monitoring and anomaly alerting</li>
+            <li>Security posture baseline (IAM, S3 ACLs, security groups)</li>
+            <li>Uptime monitoring and alerting</li>
+            <li>Monthly infrastructure health report</li>
+            <li>Incident response during business hours</li>
+            <li>AWS and GCP account management</li>
+            <li>Kubernetes cluster operations (if in scope)</li>
+          </ul>
+        </div>
+        <div class="scope-col out">
+          <div class="scope-col-title out">Not included</div>
+          <ul class="scope-list">
+            <li>Application code development or debugging</li>
+            <li>24/7 on-call coverage — business hours only; after-hours by arrangement</li>
+            <li>Database administration (RDS, Cloud SQL, self-managed)</li>
+            <li>Disaster recovery planning and DR testing</li>
+            <li>Migration from on-premises to cloud</li>
+            <li>Security penetration testing</li>
+            <li>Microsoft Azure</li>
+            <li>Compliance certification work (SOC 2, ISO 27001)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="page-section">
+    <div class="section-eyebrow">Common questions</div>
+    <h2>FAQ</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">What counts as a workload?</div>
+        <p class="faq-a">A workload is a logically isolated production application tier — a web frontend, an API service, a data pipeline. What counts is defined in the scope agreement before we start. If you're unsure whether something is one workload or two, we'll work through it together on the discovery call.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Are applications inside a Kubernetes cluster billed separately as workloads?</div>
+        <p class="faq-a">No. If an EKS or GKE cluster is in scope, applications running inside it are covered under the cluster rate. We don't double-bill. This is confirmed in the service agreement.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What happens if we add or remove resources mid-month?</div>
+        <p class="faq-a">Changes take effect at the start of the following billing month. We don't prorate mid-month additions or removals. If your infrastructure changes significantly, we'll update the scope agreement and quote at the next renewal.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How does the monthly minimum work?</div>
+        <p class="faq-a">If your unit total falls below $1,500 CAD/month, the minimum applies. For most clients, their total exceeds the floor. The minimum exists to ensure we can run monitoring, alerting, and reporting at a standard worth delivering.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What's the CSPM Fix It cap about?</div>
+        <p class="faq-a">The Fix It tier includes up to 4 hours of approved remediation work per month. This is a scope boundary, not a billing meter — if we finish in 2 hours, you still pay $1,200. If work exceeds 4 hours, the excess is deferred to the next month or quoted as a one-time engagement. Details are in the service agreement.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What does onboarding involve, and why is it free?</div>
+        <p class="faq-a">Onboarding covers the IaC baseline setup — Terraform state configuration, account structure, alerting wires, and initial documentation. It typically takes 2–3 days. It's free because a well-structured onboarding makes the ongoing engagement more efficient for both sides.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="page-section alt-bg">
+    <div class="section-inner">
+      <div class="cta-wrap">
+        <div class="section-eyebrow">Get started</div>
+        <h2>Get a fixed quote in 30 minutes.</h2>
+        <p>Tell us what you're running. We'll scope it, price it, and send a written quote — before any commitment.</p>
+        <a href="mailto:amr@proverage.com?subject=Discovery Call Request" class="btn-primary">Book a Discovery Call</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-left">
+        <div class="footer-logo">
+          <svg class="footer-logo-mark"><use href="#p-mark"/></svg>
+          <span class="footer-logo-text">PROVERAGE</span>
+        </div>
+        &copy; 2026 Proverage Inc. &middot; Toronto, Canada &middot; Support: Business Hours ET
+      </div>
+      <div class="footer-right">
+        <a href="index.html#services">Services</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="index.html#how">Service Scope</a>
+        <a href="index.html#why">About</a>
+        <a href="mailto:amr@proverage.com">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.documentElement.classList.add('js');
+    const nav = document.getElementById('main-nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+    const hamburgerBtn = document.getElementById('hamburger-btn');
+    const mobileMenu  = document.getElementById('mobile-menu');
+    function openMenu() {
+      mobileMenu.style.display = 'flex';
+      requestAnimationFrame(() => mobileMenu.classList.add('visible'));
+      nav.classList.add('menu-open');
+      hamburgerBtn.setAttribute('aria-expanded', 'true');
+      mobileMenu.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMenu() {
+      mobileMenu.classList.remove('visible');
+      nav.classList.remove('menu-open');
+      hamburgerBtn.setAttribute('aria-expanded', 'false');
+      mobileMenu.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      setTimeout(() => { mobileMenu.style.display = ''; }, 260);
+    }
+    hamburgerBtn.addEventListener('click', () => {
+      nav.classList.contains('menu-open') ? closeMenu() : openMenu();
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && nav.classList.contains('menu-open')) closeMenu();
+    });
+  </script>
+  <button id="scroll-top" aria-label="Back to top">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="3 10 8 5 13 10"/>
+    </svg>
+  </button>
+  <script>
+    const scrollBtn = document.getElementById('scroll-top');
+    window.addEventListener('scroll', () => {
+      scrollBtn.classList.toggle('visible', window.scrollY > 300);
+    }, { passive: true });
+    scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  </script>
+</body>
+</html>
